@@ -168,6 +168,7 @@
         home.packages = with pkgs; [
           inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.herdr
           inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.codex
+          inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default
 
           ghostty
           zsh

@@ -48,6 +48,10 @@
     llm-agents.url = "github:numtide/llm-agents.nix";
     herdr.url = "github:ogulcancelik/herdr";
     halo.url = "github:bfpimentel/halo";
+    helium = {
+      url = "github:schembriaiden/helium-browser-nix-flake";
+      inputs.nixpkgs.follows = "aurora/nixpkgs";
+    };
   };
 
   outputs =
