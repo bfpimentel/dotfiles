@@ -1,0 +1,67 @@
+[general]
+autostart = ["noctalia"]
+
+[layout]
+mode = "dwindle"
+
+[output.eDP-1]
+scale = 1.5
+workspaces = "global"
+
+[appearance]
+corner_radius = 0
+
+[input.keyboard]
+repeat_delay = 250
+repeat_rate = 80
+
+[input.cursor]
+theme = "Adwaita"
+size = 32
+
+[[workspace]]
+name = "B"
+
+[[workspace]]
+name = "T"
+
+[[workspace]]
+name = "M"
+
+[[workspace]]
+name = "W"
+
+[[workspace]]
+name = "X"
+
+[[window_rule]]
+match.app_id = '^(kitty|com\.mitchellh\.ghostty)$'
+default_workspace = "T"
+
+[[window_rule]]
+match.title = "^Chromium - Bruno$"
+default_workspace = "B"
+
+[[window_rule]]
+match.title = "^Chromium - Squibler$"
+default_workspace = "W"
+
+[[window_rule]]
+match.title = "^YouTube Music$"
+default_workspace = "M"
+
+[keybinds]
+"Mod" = "spawn noctalia msg panel-toggle launcher"
+"Mod+Return" = { action = "spawn ghostty", repeat = false }
+
+"Alt+B" = "workspace-switch B"
+"Alt+T" = "workspace-switch T"
+"Alt+M" = "workspace-switch M"
+"Alt+W" = "workspace-switch W"
+"Alt+X" = "workspace-switch X"
+
+"Alt+Shift+B" = "window-move-to-workspace B"
+"Alt+Shift+T" = "window-move-to-workspace T"
+"Alt+Shift+M" = "window-move-to-workspace M"
+"Alt+Shift+W" = "window-move-to-workspace W"
+"Alt+Shift+X" = "window-move-to-workspace X"

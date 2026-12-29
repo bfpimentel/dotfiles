@@ -1,0 +1,115 @@
+config_version = 20
+
+[bar.default]
+background_opacity = 0.7999999821186066
+center = []
+end = [ "tray", "notifications", "clipboard", "network", "volume", "brightness", "battery", "control-center", "session" ]
+font_family = "Iosevka NFM"
+margin_ends = 0
+radius = 0
+start = [ "clock", "workspaces", "media" ]
+thickness = 42
+
+[desktop_widgets]
+enabled = false
+
+[dock]
+radius = 0
+
+[idle]
+behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = true
+    timeout = 600.0
+
+    [idle.behavior.lock-and-suspend]
+    action = "lock_and_suspend"
+    enabled = true
+    timeout = 900.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = true
+    timeout = 660.0
+
+[lockscreen_widgets]
+enabled = false
+schema_version = 2
+widget_order = [ "lockscreen-login-box@eDP-1" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 1008.0000610351562
+    cy = 1182.9482421875
+    output = "eDP-1"
+    placement_height = 1309.0
+    placement_width = 2016.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+[shell]
+corner_radius_scale = 0.0
+font_family = "Iosevka NFM"
+telemetry_enabled = true
+
+    [shell.animation]
+    speed = 1.5000000223517418
+
+    [shell.panel]
+    launcher_placement = "attached"
+
+    [shell.screen_corners]
+    size = 1
+
+[theme]
+builtin = "Gruvbox"
+community_palette = "Oxocarbon"
+mode = "auto"
+source = "builtin"
+wallpaper_scheme = "m3-content"
+
+[wallpaper]
+directory = "/home/bruno/Documents/Wallpapers"
+
+    [wallpaper.automation]
+    enabled = true
+    interval_seconds = 900
+    order = "alphabetical"
+
+    [wallpaper.default]
+    path = "/home/bruno/Documents/Wallpapers/swiss.jpg"
+
+    [wallpaper.last]
+    path = "/home/bruno/Documents/Wallpapers/swiss.jpg"
+
+    [wallpaper.monitors.eDP-1]
+    path = "/home/bruno/Documents/Wallpapers/swiss.jpg"
+
+[widget.workspaces]
+active_pill_size = 2.0

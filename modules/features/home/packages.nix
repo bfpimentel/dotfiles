@@ -171,6 +171,7 @@
           inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default
 
           ghostty
+          thunar
           zsh
           nerd-fonts.iosevka
         ];

@@ -2,4 +2,5 @@ herdr-client.log
 herdr-client.sock
 herdr-server.log
 herdr.sock*
+/plugins.local.json
 session*

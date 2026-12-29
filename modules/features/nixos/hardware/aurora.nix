@@ -23,9 +23,12 @@ in
           nix.registry.nixpkgs.flake = lib.mkDefault nixpkgs;
 
           networking.hostName = "aurora";
-          aurora.desktop = "kde";
+          aurora.desktop = "minimal";
           aurora.update.flake = "/home/bruno/.dotfiles#aurora";
           system.stateVersion = "26.05";
+
+          programs.umbriel.enable = true;
+          programs.noctalia.enable = true;
 
           # Home Manager installs into the account created by Aurora's setup.
           users.groups.bruno.gid = 1000;

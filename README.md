@@ -8,6 +8,14 @@ It's intended to be fully reproducible, although I'm not ensuring anything.
 
 Most app configuration lives in `dotfiles/` and is linked with Home Manager helpers from `modules/features/home/util.nix`.
 
+On each host that runs herdr, register the bundled navigation plugin after Home Manager links the config:
+
+```sh
+herdr plugin link "$HOME/.config/herdr/plugins/vim-herdr-navigation"
+```
+
+Herdr stores the registration in `dotfiles/herdr/plugins.local.json` because it contains absolute paths for the current host.
+
 ## Hosts
 
 - `seraphim`: Nix Darwin Host (`aarch64-darwin`), Home Manager, Homebrew Casks.

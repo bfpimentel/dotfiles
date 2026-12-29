@@ -125,20 +125,29 @@
     (
       { util, pkgs, ... }:
       let
-        inherit (util) mapDotfiles;
+        inherit (util) mapAbsolute mapDotfiles;
       in
       {
         home.file =
-          { }
+          {
+            ".local/state/noctalia/settings.toml".source = mapAbsolute "dotfiles/noctalia/config.toml";
+          }
           // mapDotfiles [
             "herdr"
+            "umbriel"
           ];
+
+        home.pointerCursor = {
+          package = pkgs.adwaita-icon-theme;
+          name = "Adwaita";
+          size = 32;
+        };
 
         services.udiskie = {
           enable = true;
           settings = {
             program_options = {
-              file_manager = "${pkgs.kdePackages.dolphin}/bin/dolphin";
+              file_manager = "${pkgs.thunar}/bin/thunar";
             };
           };
         };

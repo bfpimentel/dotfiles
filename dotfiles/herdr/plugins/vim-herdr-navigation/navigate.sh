@@ -6,13 +6,13 @@
 #
 # If the focused pane is running Vim/Neovim in the foreground, hand the matching
 # Ctrl chord to that pane so Vim moves between its own splits (and, at a split
-# edge, calls back into herdr to cross the pane boundary — see editor/*). The same
+# edge, calls back into herdr to cross the pane boundary). The same
 # forwarding can be turned on for other TUIs that own Ctrl+h/j/k/l themselves via
 # HERDR_NAV_PASSTHROUGH_RE (off by default — see below). For any other foreground
 # process, move herdr's pane focus directly.
 #
-# Requires `jq`. Without it, detection is skipped and every key just moves the
-# herdr pane focus (no Vim awareness).
+# Requires Node.js to read herdr's JSON response. If it is unavailable, the
+# bindings still move herdr pane focus.
 
 set -euo pipefail
 
@@ -32,23 +32,23 @@ esac
 # Same matcher vim-tmux-navigator uses: vi, vim, nvim, view, gvim, *diff, ...
 vim_re='^g?(view|l?n?vim?x?)(diff)?$'
 
-# Opt-in passthrough for non-Vim TUIs (see README): HERDR_NAV_PASSTHROUGH_RE is an
+# Opt-in passthrough for non-Vim TUIs: HERDR_NAV_PASSTHROUGH_RE is an
 # ERE matched against the lower-cased process name. Empty (default) forwards only Vim.
 passthrough_re="${HERDR_NAV_PASSTHROUGH_RE:-}"
 
-forward=0
-if [ -n "$pane" ] && command -v jq >/dev/null 2>&1; then
-  if "$herdr" pane process-info --current 2>/dev/null \
-    | jq -e --arg vim "$vim_re" --arg pass "$passthrough_re" \
-        '.result.process_info.foreground_processes[]?.name
-         | ascii_downcase
-         | select(test($vim) or ($pass != "" and (try test($pass) catch false)))' >/dev/null 2>&1; then
-    forward=1
-  fi
+if [ -n "$pane" ] && command -v node >/dev/null 2>&1; then
+  while IFS= read -r -d '' name; do
+    if [[ $name =~ $vim_re || ( -n $passthrough_re && $name =~ $passthrough_re ) ]]; then
+      exec "$herdr" pane send-keys "$pane" "$key"
+    fi
+  done < <(
+    "$herdr" pane process-info --pane "$pane" 2>/dev/null | node -e '
+      const response = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
+      for (const { name } of response.result?.process_info?.foreground_processes ?? []) {
+        process.stdout.write(name.toLowerCase() + "\0");
+      }
+    ' 2>/dev/null
+  )
 fi
 
-if [ "$forward" -eq 1 ]; then
-  exec "$herdr" pane send-keys "$pane" "$key"
-else
-  exec "$herdr" pane focus --direction "$dir" --current
-fi
+exec "$herdr" pane focus --direction "$dir" --current
