@@ -7,7 +7,6 @@
       {
         home.packages = with pkgs; [
           antidote
-          oh-my-posh
 
           curl
           git
@@ -19,7 +18,6 @@
           nodejs_22
 
           fastfetch
-          fzf
           gnupg
           libpcap
           ripgrep
@@ -114,10 +112,8 @@
           packages =
             with pkgs;
             [
-              inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-code
-              inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.kimi-code
-              inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.pi
               inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.herdr
+              inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.codex
 
               nh
 
@@ -142,6 +138,41 @@
             ++ casks;
 
         };
+      }
+    )
+  ];
+
+  config.bfmp.hm.hosts.aurora.modules = [
+    (
+      { pkgs, ... }:
+      let
+        ghostty = pkgs.symlinkJoin {
+          name = "ghostty-${pkgs.ghostty.version}";
+          paths = [ pkgs.ghostty ];
+          nativeBuildInputs = [ pkgs.makeWrapper ];
+          inherit (pkgs.ghostty) meta;
+          postBuild = ''
+            # Use GTK's built-in compose handler for dead keys on Wayland.
+            unlink "$out/bin/ghostty"
+            makeWrapper ${pkgs.ghostty}/bin/ghostty "$out/bin/ghostty" \
+              --set GTK_IM_MODULE simple
+
+            # KDE can launch Ghostty through D-Bus or its systemd user service.
+            sed -i "s|${pkgs.ghostty}/bin/ghostty|$out/bin/ghostty|g" \
+              "$out/share/dbus-1/services/com.mitchellh.ghostty.service" \
+              "$out/share/systemd/user/app-com.mitchellh.ghostty.service"
+          '';
+        };
+      in
+      {
+        home.packages = with pkgs; [
+          inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.herdr
+          inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.codex
+
+          ghostty
+          zsh
+          nerd-fonts.iosevka
+        ];
       }
     )
   ];

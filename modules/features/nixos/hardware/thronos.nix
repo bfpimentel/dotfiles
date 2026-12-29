@@ -1,7 +1,7 @@
-{ ... }:
+{ config, lib, ... }:
 
-{
-  config.bfmp.nixos.hosts.thronos.modules = [
+let
+  hardwareModules = [
     (
       # Generated configuration. Override through other modules.
       {
@@ -49,5 +49,11 @@
         nixpkgs.hostPlatform = lib.mkDefault "aarch64-linux";
       }
     )
+  ];
+in
+{
+  config.bfmp.nixos.hosts.thronos.modules = lib.mkMerge [
+    (lib.mkBefore (config.bfmp.hm.systemModules.thronos ++ config.bfmp.nixos.sharedModules))
+    hardwareModules
   ];
 }

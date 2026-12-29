@@ -15,9 +15,14 @@
   inputs = {
     # Nix
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    aurora.url = "github:aurora-silicon/nixos-aurora/channel-testing";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+    aurora-home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "aurora/nixpkgs";
     };
     nix-darwin = {
       url = "github:nix-darwin/nix-darwin";

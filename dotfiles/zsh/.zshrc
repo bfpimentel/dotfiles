@@ -84,16 +84,9 @@ fi
 
 [[ -t 0 && -t 1 && -r "$zsh_plugins_bundle" ]] && source "$zsh_plugins_bundle"
 
-oh_my_posh_bin="$(command -v oh-my-posh)"
-if [[ -n "$oh_my_posh_bin" && -t 0 && -t 1 ]]; then
-    eval "$("$oh_my_posh_bin" init zsh --config "$ZDOTDIR/bfmp.toml")"
-elif [[ -z "$oh_my_posh_bin" ]]; then
-    print -u2 "zsh: oh-my-posh not found in PATH"
-fi
-
 if command -v direnv >/dev/null; then
     eval "$(command direnv hook zsh)"
 fi
 
-unset antidote_zsh fzf_share oh_my_posh_bin profile zsh_completions
+unset antidote_zsh fzf_share profile zsh_completions
 unset zsh_plugins_bundle zsh_plugins_tmp zsh_plugins_txt

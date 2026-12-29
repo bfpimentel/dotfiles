@@ -1,7 +1,7 @@
-{ ... }:
+{ config, lib, ... }:
 
-{
-  config.bfmp.nixos.hosts.powers.modules = [
+let
+  hardwareModules = [
     (
       # Generated configuration. Override through other modules.
       {
@@ -52,5 +52,11 @@
         hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
       }
     )
+  ];
+in
+{
+  config.bfmp.nixos.hosts.powers.modules = lib.mkMerge [
+    (lib.mkBefore (config.bfmp.hm.systemModules.powers ++ config.bfmp.nixos.sharedModules))
+    hardwareModules
   ];
 }

@@ -14,6 +14,11 @@ Most app configuration lives in `dotfiles/` and is linked with Home Manager help
 - `cherubim`: NixOS Host (`x86_64-linux`), Hyprland, Game streaming setup (out of service)
 - `powers`: NixOS Host (`x86_64-linux`), Wireguard client, Docker containers.
 - `thronos`: NixOS Host (`aarch64-linux`), Wireguard server for tunneling local network.
+- `aurora`: Apple Silicon NixOS host (`aarch64-linux`) with Aurora's KDE installer profile and pinned nixpkgs.
+
+Aurora uses its installer modules for boot and networking, and Home Manager
+applies the shared home configuration to the local owner account.
+Its host-specific configuration is in `modules/features/nixos/hardware/aurora.nix`.
 
 ## Structure
 
@@ -43,7 +48,7 @@ The repository is organized around the `bfmp` topology:
 ```nix
 bfmp = {
     nixos = {
-        sharedModules = [];    # applies modules to every nixos host.
+        sharedModules = [];    # module bundle selected by NixOS hosts.
         hosts = {
             <host> = {
                 modules = [];  # adds host-specific nixos modules.
@@ -51,7 +56,7 @@ bfmp = {
         };
     };
     darwin = {
-        sharedModules = [];    # applies modules to every nix-darwin host.
+        sharedModules = [];    # module bundle selected by Darwin hosts.
         hosts = {
             <host> = {
                 modules = [];  # adds host-specific nix-darwin modules.
@@ -68,3 +73,7 @@ bfmp = {
     };
 };
 ```
+
+System hosts compose their module lists explicitly. They can include
+`bfmp.hm.systemModules.<profile>` to integrate a Home Manager profile.
+The same profile remains available as a standalone Home Manager output.
