@@ -29,6 +29,14 @@ in
 
           programs.umbriel.enable = true;
           programs.noctalia.enable = true;
+          programs.nh.enable = true;
+          services.udisks2.enable = true;
+
+          services.displayManager.noctalia-greeter = {
+            enable = true;
+            settings.session.default = "umbriel";
+          };
+          environment.pathsToLink = [ "/share/wayland-sessions" ];
 
           # Home Manager installs into the account created by Aurora's setup.
           users.groups.bruno.gid = 1000;

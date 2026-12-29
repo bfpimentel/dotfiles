@@ -130,7 +130,8 @@
       {
         home.file =
           {
-            ".local/state/noctalia/settings.toml".source = mapAbsolute "dotfiles/noctalia/config.toml";
+            ".XCompose".source = mapAbsolute "dotfiles/umbriel/XCompose";
+            ".config/noctalia/config.toml".source = mapAbsolute "dotfiles/noctalia/config.toml";
           }
           // mapDotfiles [
             "herdr"
@@ -138,6 +139,7 @@
           ];
 
         home.pointerCursor = {
+          enable = true;
           package = pkgs.adwaita-icon-theme;
           name = "Adwaita";
           size = 32;

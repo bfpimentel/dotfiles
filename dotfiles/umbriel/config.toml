@@ -1,5 +1,6 @@
 [general]
 autostart = ["noctalia"]
+xwayland_native_resolution = true
 
 [layout]
 mode = "dwindle"
@@ -12,12 +13,14 @@ workspaces = "global"
 corner_radius = 0
 
 [input.keyboard]
+layout = "us"
+variant = "intl"
 repeat_delay = 250
 repeat_rate = 80
 
 [input.cursor]
 theme = "Adwaita"
-size = 32
+size = 24
 
 [[workspace]]
 name = "B"
@@ -51,7 +54,7 @@ match.title = "^YouTube Music$"
 default_workspace = "M"
 
 [keybinds]
-"Mod" = "spawn noctalia msg panel-toggle launcher"
+"Mod+P" = "spawn noctalia msg panel-toggle launcher"
 "Mod+Return" = { action = "spawn ghostty", repeat = false }
 
 "Alt+B" = "workspace-switch B"

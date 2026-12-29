@@ -146,6 +146,22 @@
     (
       { pkgs, ... }:
       let
+        heliumPackage = inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default;
+        helium = pkgs.symlinkJoin {
+          name = "helium-${heliumPackage.version}";
+          paths = [ heliumPackage ];
+          nativeBuildInputs = [ pkgs.makeWrapper ];
+          inherit (heliumPackage) meta;
+          postBuild = ''
+            # This Helium build reads user dead-key rules through GTK on X11.
+            unlink "$out/bin/helium"
+            makeWrapper ${pkgs.lib.getExe heliumPackage} "$out/bin/helium" \
+              --prefix LD_LIBRARY_PATH : ${pkgs.lib.makeLibraryPath [ pkgs.gtk3 ]} \
+              --set GTK_IM_MODULE simple \
+              --add-flags '--ozone-platform=x11 --gtk-version=3'
+          '';
+        };
+
         ghostty = pkgs.symlinkJoin {
           name = "ghostty-${pkgs.ghostty.version}";
           paths = [ pkgs.ghostty ];
@@ -168,9 +184,9 @@
         home.packages = with pkgs; [
           inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.herdr
           inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.codex
-          inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default
 
           ghostty
+          helium
           thunar
           zsh
           nerd-fonts.iosevka

@@ -76,6 +76,7 @@ widget_order = [ "lockscreen-login-box@eDP-1" ]
 [shell]
 corner_radius_scale = 0.0
 font_family = "Iosevka NFM"
+screen_time_enabled = true
 telemetry_enabled = true
 
     [shell.animation]
@@ -103,13 +104,13 @@ directory = "/home/bruno/Documents/Wallpapers"
     order = "alphabetical"
 
     [wallpaper.default]
-    path = "/home/bruno/Documents/Wallpapers/swiss.jpg"
+    path = "/home/bruno/Documents/Wallpapers/morning.jpg"
 
     [wallpaper.last]
-    path = "/home/bruno/Documents/Wallpapers/swiss.jpg"
+    path = "/home/bruno/Documents/Wallpapers/morning.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/bruno/Documents/Wallpapers/swiss.jpg"
+    path = "/home/bruno/Documents/Wallpapers/morning.jpg"
 
 [widget.workspaces]
 active_pill_size = 2.0

@@ -22,11 +22,15 @@ Herdr stores the registration in `dotfiles/herdr/plugins.local.json` because it 
 - `cherubim`: NixOS Host (`x86_64-linux`), Hyprland, Game streaming setup (out of service)
 - `powers`: NixOS Host (`x86_64-linux`), Wireguard client, Docker containers.
 - `thronos`: NixOS Host (`aarch64-linux`), Wireguard server for tunneling local network.
-- `aurora`: Apple Silicon NixOS host (`aarch64-linux`) with Aurora's KDE installer profile and pinned nixpkgs.
+- `aurora`: Apple Silicon NixOS host (`aarch64-linux`) with Aurora's minimal profile, Umbriel, and Noctalia.
 
 Aurora uses its installer modules for boot and networking, and Home Manager
 applies the shared home configuration to the local owner account.
 Its host-specific configuration is in `modules/features/nixos/hardware/aurora.nix`.
+
+Noctalia Greeter signs you into Umbriel on Aurora. If the greeter fails, press `Ctrl+Alt+F3`, sign in at the text console, and run `start-umbriel`. Umbriel starts the Noctalia shell automatically. The tracked Noctalia defaults live in `dotfiles/noctalia/config.toml`. Noctalia saves GUI changes locally in `~/.local/state/noctalia/settings.toml`, which takes precedence over the defaults.
+
+On Seraphim, install and activate the standalone Karabiner DriverKit VirtualHIDDevice extension before setting `bfmp.kanata.enable = true;` in the Seraphim configuration in `modules/features/darwin/core.nix`. Rebuild the Darwin configuration to start both daemons, and grant Input Monitoring to Kanata if macOS prompts for it. [Kanata macOS setup](https://github.com/jtroo/kanata/blob/main/docs/setup-macos.md)
 
 ## Structure
 
@@ -85,3 +89,7 @@ bfmp = {
 System hosts compose their module lists explicitly. They can include
 `bfmp.hm.systemModules.<profile>` to integrate a Home Manager profile.
 The same profile remains available as a standalone Home Manager output.
+
+## Backlog
+
+- Make the shared Bash `deploy` function available only with its Python dependencies, including `pexpect`.
