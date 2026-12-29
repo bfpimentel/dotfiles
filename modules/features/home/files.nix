@@ -126,10 +126,17 @@
           "Documents/Wallpapers".source = mapAbsolute "misc/wallpapers";
           ".local/share/antidote".source = "${pkgs.antidote}/share/antidote";
           ".zshenv".text = zshEnv;
+          ".config/ghostty".source = pkgs.linkFarm "ghostty-config" (
+            {
+              config = mapAbsolute "dotfiles/ghostty/config";
+            }
+            // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+              "font-size.conf" = pkgs.writeText "ghostty-linux-font-size.conf" "font-size = 14\n";
+            }
+          );
         }
         // mapDotfiles [
           "git"
-          "ghostty"
           "lazygit"
           "nvim"
           "tmux"

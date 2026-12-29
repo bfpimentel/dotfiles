@@ -34,9 +34,19 @@ in
             description = "Bruno Pimentel";
             uid = 1000;
             group = "bruno";
-            extraGroups = [ "wheel" ];
+            extraGroups = [
+              "wheel"
+              "kanata"
+              "uinput"
+            ];
           };
           home-manager.backupFileExtension = "hm-backup";
+
+          hardware.uinput.enable = true;
+          users.groups.kanata = { };
+          services.udev.extraRules = ''
+            SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="Apple MTP keyboard", ATTRS{id/bustype}=="0019", GROUP="kanata", MODE="0660"
+          '';
 
           # The installer records these filesystem identities in machine.nix.
           aurora.imageLayout = lib.mkForce {

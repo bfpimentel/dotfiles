@@ -1,0 +1,6 @@
+(defcfg
+  macos-dev-names-include ("Apple Internal Keyboard / Trackpad")
+  process-unmapped-keys yes
+  tap-hold-require-prior-idle 150)
+
+(defalias caps-key caps)

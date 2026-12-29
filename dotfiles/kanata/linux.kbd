@@ -1,0 +1,6 @@
+(defcfg
+  linux-dev-names-include ("Apple MTP keyboard")
+  process-unmapped-keys yes
+  tap-hold-require-prior-idle 150)
+
+(defalias caps-key lctl)

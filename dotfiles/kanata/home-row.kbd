@@ -1,0 +1,20 @@
+;; The Totem's QWERTY home-row mods from bfpimentel/zmk-config.
+(defsrc s d f j k l)
+
+(defhands
+  (left  grv 1 2 3 4 5 tab q w e r t caps a s d f g z x c v b spc)
+  (right 6 7 8 9 0 - = bspc y u i o p [ ] \ h j k l ; ' ret n m , . /))
+
+(deftemplate home-row-mod (key modifier)
+  (tap-hold-opposite-hand-release 250 $key $modifier
+    (tap-repress-timeout 150)
+    (timeout hold)))
+
+(deflayermap (base)
+  caps @caps-key
+  s (template-expand home-row-mod s lalt)
+  d (template-expand home-row-mod d lctl)
+  f (template-expand home-row-mod f lsft)
+  j (template-expand home-row-mod j rsft)
+  k (template-expand home-row-mod k rctl)
+  l (template-expand home-row-mod l lalt))

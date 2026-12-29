@@ -20,7 +20,12 @@
     ++ config.bfmp.darwin.sharedModules
     ++ [
       (
-        { ... }:
+        {
+          config,
+          lib,
+          pkgs,
+          ...
+        }:
         {
           # Requires /nix on a case-sensitive APFS volume.
           determinateNix.customSettings.use-case-hack = false;
@@ -28,6 +33,28 @@
           nixpkgs.hostPlatform = "aarch64-darwin";
           system.primaryUser = "bruno";
           users.users.bruno.home = "/Users/bruno";
+
+          # Kanata requires root to access the keyboard and DriverKit socket.
+          launchd.daemons.kanata.serviceConfig = {
+            ProgramArguments = [
+              (lib.getExe pkgs.kanata)
+              "--no-wait"
+              "--cfg"
+              (toString config.home-manager.users.bruno.xdg.configFile."kanata/kanata.kbd".source)
+            ];
+            RunAtLoad = true;
+            KeepAlive.SuccessfulExit = false;
+            ThrottleInterval = 10;
+          };
+
+          # The standalone driver installer does not register its daemon.
+          launchd.daemons.kanata-virtual-hid.serviceConfig = {
+            ProgramArguments = [
+              "/Library/Application Support/org.pqrs/Karabiner-DriverKit-VirtualHIDDevice/Applications/Karabiner-VirtualHIDDevice-Daemon.app/Contents/MacOS/Karabiner-VirtualHIDDevice-Daemon"
+            ];
+            KeepAlive = true;
+            ThrottleInterval = 10;
+          };
         }
       )
     ];
